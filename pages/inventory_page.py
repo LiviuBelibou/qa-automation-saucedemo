@@ -44,9 +44,6 @@ class InventoryPage(BasePage):
         buttons = self.find_all(self.ADD_TO_CART_BUTTONS)
         buttons[0].click()
 
-    def open_cart(self):
-        self.click(self.CART_ICON)
-
     def get_cart_badge_text(self):
         return self.get_text(self.CART_BADGE)
 

@@ -4,14 +4,15 @@ from selenium.webdriver.common.by import By
 
 class CartPage(BasePage):
     CART_ICON = (By.CLASS_NAME, "shopping_cart_link")
-    ITEM_NAMES = (By.CLASS_NAME, "inventory_item_name")
+    ITEM_NAMES = (By.CSS_SELECTOR, ".cart_item .inventory_item_name")
     CHECKOUT_BUTTON = (By.ID, "checkout")
     REMOVE_BUTTONS = (By.XPATH, "//button[contains(text(),'Remove')]")
     CONTINUE_SHOPPING_BUTTON = (By.ID, "continue-shopping")
 
     def open_cart(self):
         self.click(self.CART_ICON)
-        self.wait_for_url("cart")
+        self.wait_for_url("cart.html")
+        self.find(self.CONTINUE_SHOPPING_BUTTON)
 
     def click_checkout(self):
         self.click(self.CHECKOUT_BUTTON)
