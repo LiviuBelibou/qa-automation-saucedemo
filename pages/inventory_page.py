@@ -15,7 +15,7 @@ class InventoryPage(BasePage):
     CART_BADGE = (By.CLASS_NAME, "shopping_cart_badge")
     APP_LOGO = (By.CLASS_NAME, "app_logo")
 
-    X_LINK = (By.XPATH, "//a[contains(@href, 'twitter')]")
+    X_LINK = (By.CSS_SELECTOR, '[data-test="social-x"]')
     FACEBOOK_LINK = (By.XPATH, "//a[contains(@href, 'facebook')]")
     LINKEDIN_LINK = (By.XPATH, "//a[contains(@href, 'linkedin')]")
 
